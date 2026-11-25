@@ -1,0 +1,52 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: ai-repair-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/ai_repair?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 50MB
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.campus.repair.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+  params: count=countSql
+
+# 自定义配置
+app:
+  upload-dir: ${user.dir}/upload
+  jwt:
+    secret: ai-repair-system-secret-key-must-be-long-enough-for-hs256-2026
+    expire-days: 7
+  baidu-ai:
+    enabled: false   # 没有配置真实 key 时使用模拟返回
+    app-id: ""
+    api-key: ""
+    secret-key: ""
+
+logging:
+  level:
+    com.campus.repair: debug

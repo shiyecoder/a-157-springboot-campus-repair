@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.repair.mapper.BizWorkerMapper">
+
+    <resultMap id="WMap" type="com.campus.repair.entity.BizWorker">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="skills" property="skills"/>
+        <result column="area" property="area"/>
+        <result column="max_load" property="maxLoad"/>
+        <result column="cur_load" property="curLoad"/>
+        <result column="rating" property="rating"/>
+        <result column="finish_count" property="finishCount"/>
+        <result column="create_time" property="createTime"/>
+        <result column="real_name" property="realName"/>
+        <result column="phone" property="phone"/>
+        <result column="avatar" property="avatar"/>
+        <result column="username" property="username"/>
+    </resultMap>
+
+    <sql id="Cols">w.*, u.real_name, u.phone, u.avatar, u.username</sql>
+
+    <select id="listAll" resultMap="WMap">
+        SELECT <include refid="Cols"/> FROM biz_worker w
+        JOIN sys_user u ON u.id = w.user_id ORDER BY w.id
+    </select>
+
+    <select id="page" resultMap="WMap">
+        SELECT <include refid="Cols"/> FROM biz_worker w
+        JOIN sys_user u ON u.id = w.user_id
+        <where>
+            <if test="name != null and name != ''"> AND u.real_name LIKE CONCAT('%',#{name},'%') </if>
+            <if test="area != null and area != ''"> AND w.area = #{area} </if>
+        </where>
+        ORDER BY w.id DESC
+    </select>
+
+    <select id="findById" resultMap="WMap">
+        SELECT <include refid="Cols"/> FROM biz_worker w JOIN sys_user u ON u.id = w.user_id WHERE w.id=#{id}
+    </select>
+
+    <select id="findByUserId" resultMap="WMap">
+        SELECT <include refid="Cols"/> FROM biz_worker w JOIN sys_user u ON u.id = w.user_id WHERE w.user_id=#{userId}
+    </select>
+
+    <insert id="insert" parameterType="com.campus.repair.entity.BizWorker" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO biz_worker(user_id,skills,area,max_load,cur_load,rating,finish_count)
+        VALUES(#{userId},#{skills},#{area},#{maxLoad},#{curLoad},#{rating},#{finishCount})
+    </insert>
+
+    <update id="update" parameterType="com.campus.repair.entity.BizWorker">
+        UPDATE biz_worker SET skills=#{skills},area=#{area},max_load=#{maxLoad} WHERE id=#{id}
+    </update>
+
+    <delete id="delete">DELETE FROM biz_worker WHERE id=#{id}</delete>
+
+    <update id="incLoad">UPDATE biz_worker SET cur_load = cur_load + 1 WHERE id=#{id}</update>
+    <update id="decLoad">UPDATE biz_worker SET cur_load = GREATEST(cur_load - 1, 0) WHERE id=#{id}</update>
+    <update id="incFinish">UPDATE biz_worker SET finish_count = finish_count + 1, cur_load = GREATEST(cur_load - 1, 0) WHERE id=#{id}</update>
+
+    <select id="workloadTop" resultType="java.util.Map">
+        SELECT u.real_name AS name, w.finish_count AS value
+        FROM biz_worker w JOIN sys_user u ON u.id = w.user_id
+        ORDER BY w.finish_count DESC LIMIT #{limit}
+    </select>
+</mapper>

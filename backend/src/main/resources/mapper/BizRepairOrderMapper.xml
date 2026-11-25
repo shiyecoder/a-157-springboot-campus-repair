@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.repair.mapper.BizRepairOrderMapper">
+
+    <resultMap id="OMap" type="com.campus.repair.entity.BizRepairOrder">
+        <id column="id" property="id"/>
+        <result column="order_no" property="orderNo"/>
+        <result column="title" property="title"/>
+        <result column="building_id" property="buildingId"/>
+        <result column="room" property="room"/>
+        <result column="fault_type_id" property="faultTypeId"/>
+        <result column="description" property="description"/>
+        <result column="urgency" property="urgency"/>
+        <result column="status" property="status"/>
+        <result column="user_id" property="userId"/>
+        <result column="worker_id" property="workerId"/>
+        <result column="ai_recognized" property="aiRecognized"/>
+        <result column="assign_time" property="assignTime"/>
+        <result column="finish_time" property="finishTime"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="building_name" property="buildingName"/>
+        <result column="fault_type_name" property="faultTypeName"/>
+        <result column="user_name" property="userName"/>
+        <result column="worker_name" property="workerName"/>
+    </resultMap>
+
+    <sql id="Cols">o.*,
+        b.name AS building_name,
+        f.name AS fault_type_name,
+        u.real_name AS user_name,
+        wu.real_name AS worker_name</sql>
+
+    <sql id="Joins">
+        FROM biz_repair_order o
+        LEFT JOIN biz_building b ON b.id = o.building_id
+        LEFT JOIN biz_fault_type f ON f.id = o.fault_type_id
+        LEFT JOIN sys_user u ON u.id = o.user_id
+        LEFT JOIN biz_worker w ON w.id = o.worker_id
+        LEFT JOIN sys_user wu ON wu.id = w.user_id
+    </sql>
+
+    <select id="page" resultMap="OMap">
+        SELECT <include refid="Cols"/>
+        <include refid="Joins"/>
+        <where>
+            <if test="status != null"> AND o.status = #{status} </if>
+            <if test="faultTypeId != null"> AND o.fault_type_id = #{faultTypeId} </if>
+            <if test="userId != null"> AND o.user_id = #{userId} </if>
+            <if test="workerId != null"> AND o.worker_id = #{workerId} </if>
+            <if test="kw != null and kw != ''"> AND (o.title LIKE CONCAT('%',#{kw},'%') OR o.order_no LIKE CONCAT('%',#{kw},'%')) </if>
+            <if test="startDate != null and startDate != ''"> AND o.create_time &gt;= #{startDate} </if>
+            <if test="endDate != null and endDate != ''"> AND o.create_time &lt;= CONCAT(#{endDate},' 23:59:59') </if>
+        </where>
+        ORDER BY o.id DESC
+    </select>
+
+    <select id="findById" resultMap="OMap">
+        SELECT <include refid="Cols"/> <include refid="Joins"/> WHERE o.id=#{id}
+    </select>
+
+    <select id="findByOrderNo" resultMap="OMap">
+        SELECT <include refid="Cols"/> <include refid="Joins"/> WHERE o.order_no=#{orderNo}
+    </select>
+
+    <insert id="insert" parameterType="com.campus.repair.entity.BizRepairOrder" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO biz_repair_order(order_no,title,building_id,room,fault_type_id,description,urgency,status,user_id,worker_id,ai_recognized,assign_time,finish_time)
+        VALUES(#{orderNo},#{title},#{buildingId},#{room},#{faultTypeId},#{description},#{urgency},#{status},#{userId},#{workerId},#{aiRecognized},#{assignTime},#{finishTime})
+    </insert>
+
+    <update id="update" parameterType="com.campus.repair.entity.BizRepairOrder">
+        UPDATE biz_repair_order
+        <set>
+            <if test="title != null"> title=#{title},</if>
+            <if test="buildingId != null"> building_id=#{buildingId},</if>
+            <if test="room != null"> room=#{room},</if>
+            <if test="faultTypeId != null"> fault_type_id=#{faultTypeId},</if>
+            <if test="description != null"> description=#{description},</if>
+            <if test="urgency != null"> urgency=#{urgency},</if>
+            <if test="status != null"> status=#{status},</if>
+            <if test="workerId != null"> worker_id=#{workerId},</if>
+            <if test="aiRecognized != null"> ai_recognized=#{aiRecognized},</if>
+            <if test="assignTime != null"> assign_time=#{assignTime},</if>
+            <if test="finishTime != null"> finish_time=#{finishTime},</if>
+        </set>
+        WHERE id=#{id}
+    </update>
+
+    <delete id="delete">DELETE FROM biz_repair_order WHERE id=#{id}</delete>
+
+    <select id="countAll" resultType="long">SELECT COUNT(*) FROM biz_repair_order</select>
+    <select id="countByStatus" resultType="long">SELECT COUNT(*) FROM biz_repair_order WHERE status=#{status}</select>
+    <select id="countToday" resultType="long">SELECT COUNT(*) FROM biz_repair_order WHERE DATE(create_time)=CURDATE()</select>
+
+    <select id="trend30" resultType="java.util.Map">
+        SELECT DATE(create_time) AS date, COUNT(*) AS value
+        FROM biz_repair_order
+        WHERE create_time &gt;= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
+        GROUP BY DATE(create_time) ORDER BY date
+    </select>
+
+    <select id="faultTypeStat" resultType="java.util.Map">
+        SELECT f.name AS name, COUNT(*) AS value
+        FROM biz_repair_order o JOIN biz_fault_type f ON f.id = o.fault_type_id
+        GROUP BY f.id ORDER BY value DESC
+    </select>
+
+    <select id="buildingStat" resultType="java.util.Map">
+        SELECT b.name AS name, COUNT(*) AS value
+        FROM biz_repair_order o JOIN biz_building b ON b.id = o.building_id
+        GROUP BY b.id ORDER BY value DESC LIMIT 10
+    </select>
+
+    <select id="statusStat" resultType="java.util.Map">
+        SELECT
+        CASE status
+          WHEN 0 THEN '待派单'
+          WHEN 1 THEN '已派单'
+          WHEN 2 THEN '维修中'
+          WHEN 3 THEN '已完成'
+          WHEN 4 THEN '已评价'
+          WHEN 5 THEN '已取消'
+        END AS name,
+        COUNT(*) AS value
+        FROM biz_repair_order GROUP BY status
+    </select>
+
+    <select id="aiAccuracyStat" resultType="java.util.Map">
+        SELECT DATE(create_time) AS date,
+               COUNT(*) AS total,
+               SUM(CASE WHEN success=1 THEN 1 ELSE 0 END) AS succ
+        FROM biz_ai_log
+        WHERE create_time &gt;= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
+        GROUP BY DATE(create_time) ORDER BY date
+    </select>
+</mapper>

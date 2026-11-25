@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.repair.mapper.BizRepairRecordMapper">
+
+    <insert id="insert" parameterType="com.campus.repair.entity.BizRepairRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO biz_repair_record(order_id,worker_id,process,material,cost_minutes)
+        VALUES(#{orderId},#{workerId},#{process},#{material},#{costMinutes})
+    </insert>
+
+    <select id="findByOrder" resultType="com.campus.repair.entity.BizRepairRecord">
+        SELECT r.id,r.order_id AS orderId, r.worker_id AS workerId, r.process, r.material,
+               r.cost_minutes AS costMinutes, r.create_time AS createTime,
+               u.real_name AS workerName
+        FROM biz_repair_record r
+        LEFT JOIN biz_worker w ON w.id = r.worker_id
+        LEFT JOIN sys_user u ON u.id = w.user_id
+        WHERE r.order_id=#{orderId}
+        ORDER BY r.create_time
+    </select>
+</mapper>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.repair.mapper.SysRoleMapper">
+
+    <resultMap id="RoleMap" type="com.campus.repair.entity.SysRole">
+        <id column="id" property="id"/>
+        <result column="role_name" property="roleName"/>
+        <result column="role_code" property="roleCode"/>
+        <result column="sort" property="sort"/>
+        <result column="status" property="status"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="listAll" resultMap="RoleMap">
+        SELECT * FROM sys_role ORDER BY sort
+    </select>
+
+    <select id="page" resultMap="RoleMap">
+        SELECT * FROM sys_role
+        <where>
+            <if test="roleName != null and roleName != ''"> AND role_name LIKE CONCAT('%',#{roleName},'%') </if>
+        </where>
+        ORDER BY sort
+    </select>
+
+    <select id="findById" resultMap="RoleMap">
+        SELECT * FROM sys_role WHERE id=#{id}
+    </select>
+
+    <select id="findByCode" resultMap="RoleMap">
+        SELECT * FROM sys_role WHERE role_code=#{code}
+    </select>
+
+    <select id="findByUserId" resultMap="RoleMap">
+        SELECT r.* FROM sys_role r
+        JOIN sys_user_role ur ON ur.role_id = r.id
+        WHERE ur.user_id=#{userId}
+    </select>
+
+    <insert id="insert" parameterType="com.campus.repair.entity.SysRole" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_role(role_name,role_code,sort,status,remark) VALUES(#{roleName},#{roleCode},#{sort},#{status},#{remark})
+    </insert>
+
+    <update id="update" parameterType="com.campus.repair.entity.SysRole">
+        UPDATE sys_role SET role_name=#{roleName},role_code=#{roleCode},sort=#{sort},status=#{status},remark=#{remark} WHERE id=#{id}
+    </update>
+
+    <delete id="delete">DELETE FROM sys_role WHERE id=#{id}</delete>
+
+    <insert id="insertUserRole">
+        INSERT INTO sys_user_role(user_id,role_id) VALUES(#{userId},#{roleId})
+    </insert>
+
+    <delete id="deleteUserRoleByUser">
+        DELETE FROM sys_user_role WHERE user_id=#{userId}
+    </delete>
+
+    <delete id="deleteRoleMenu">
+        DELETE FROM sys_role_menu WHERE role_id=#{roleId}
+    </delete>
+
+    <insert id="insertRoleMenu">
+        INSERT INTO sys_role_menu(role_id,menu_id) VALUES(#{roleId},#{menuId})
+    </insert>
+
+    <select id="findMenuIdsByRoleId" resultType="long">
+        SELECT menu_id FROM sys_role_menu WHERE role_id=#{roleId}
+    </select>
+</mapper>

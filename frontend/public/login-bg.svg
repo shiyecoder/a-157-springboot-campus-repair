@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B2F5E"/>
+      <stop offset="0.45" stop-color="#1E5AA8"/>
+      <stop offset="1" stop-color="#2C7BC9"/>
+    </linearGradient>
+    <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E2A52" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#0A1F3D" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="bld2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13386B" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#0C2247" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE9A8" stop-opacity="0.95"/>
+      <stop offset="0.6" stop-color="#FFE9A8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5BA8FF" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#5BA8FF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+
+  <!-- 月光晕 -->
+  <circle cx="1280" cy="220" r="280" fill="url(#moon)"/>
+  <circle cx="1280" cy="220" r="65" fill="#FFF6D8" opacity="0.95"/>
+
+  <!-- 远处光晕 -->
+  <circle cx="280" cy="600" r="380" fill="url(#halo)"/>
+
+  <!-- 星点 -->
+  <g fill="#fff" opacity="0.85">
+    <circle cx="120" cy="120" r="1.6"/>
+    <circle cx="260" cy="80" r="1"/>
+    <circle cx="430" cy="160" r="1.4"/>
+    <circle cx="560" cy="60" r="1"/>
+    <circle cx="700" cy="140" r="1.2"/>
+    <circle cx="880" cy="90" r="1.6"/>
+    <circle cx="1040" cy="180" r="1"/>
+    <circle cx="1180" cy="60" r="1.2"/>
+    <circle cx="1450" cy="140" r="1.4"/>
+    <circle cx="1540" cy="320" r="1"/>
+    <circle cx="80" cy="280" r="1"/>
+    <circle cx="380" cy="300" r="1.2"/>
+    <circle cx="980" cy="260" r="1"/>
+  </g>
+
+  <!-- AI 电路抽象线条 -->
+  <g stroke="#5BA8FF" stroke-width="1" fill="none" opacity="0.35">
+    <path d="M 0 380 L 220 380 L 260 340 L 420 340 L 460 380 L 640 380"/>
+    <path d="M 1600 460 L 1380 460 L 1340 500 L 1180 500 L 1140 460 L 980 460"/>
+    <path d="M 760 240 L 880 240 L 920 280 L 1020 280"/>
+  </g>
+  <g fill="#7CC4FF" opacity="0.75">
+    <circle cx="220" cy="380" r="3"/>
+    <circle cx="460" cy="380" r="3"/>
+    <circle cx="640" cy="380" r="3"/>
+    <circle cx="1380" cy="460" r="3"/>
+    <circle cx="1140" cy="460" r="3"/>
+    <circle cx="980" cy="460" r="3"/>
+    <circle cx="880" cy="240" r="3"/>
+    <circle cx="1020" cy="280" r="3"/>
+  </g>
+
+  <!-- 远山 -->
+  <path d="M 0 720 L 200 640 L 380 700 L 560 620 L 760 700 L 940 640 L 1140 720 L 1340 660 L 1600 720 L 1600 1000 L 0 1000 Z"
+        fill="#0E2A52" opacity="0.55"/>
+
+  <!-- 校园建筑群 -->
+  <!-- 教学楼 (主) -->
+  <g>
+    <rect x="120" y="560" width="220" height="280" fill="url(#bld)"/>
+    <polygon points="120,560 230,510 340,560" fill="#0A1F3D"/>
+    <!-- 窗户 -->
+    <g fill="#FFD66B" opacity="0.85">
+      <rect x="140" y="590" width="20" height="22"/>
+      <rect x="180" y="590" width="20" height="22"/>
+      <rect x="220" y="590" width="20" height="22" opacity="0.4"/>
+      <rect x="260" y="590" width="20" height="22"/>
+      <rect x="300" y="590" width="20" height="22"/>
+      <rect x="140" y="630" width="20" height="22" opacity="0.5"/>
+      <rect x="180" y="630" width="20" height="22"/>
+      <rect x="220" y="630" width="20" height="22"/>
+      <rect x="260" y="630" width="20" height="22" opacity="0.4"/>
+      <rect x="300" y="630" width="20" height="22"/>
+      <rect x="140" y="670" width="20" height="22"/>
+      <rect x="180" y="670" width="20" height="22" opacity="0.5"/>
+      <rect x="220" y="670" width="20" height="22"/>
+      <rect x="260" y="670" width="20" height="22"/>
+      <rect x="300" y="670" width="20" height="22"/>
+      <rect x="140" y="710" width="20" height="22"/>
+      <rect x="180" y="710" width="20" height="22"/>
+      <rect x="220" y="710" width="20" height="22" opacity="0.4"/>
+      <rect x="260" y="710" width="20" height="22"/>
+      <rect x="300" y="710" width="20" height="22"/>
+      <rect x="180" y="760" width="80" height="80" fill="#FFA94D"/>
+    </g>
+  </g>
+
+  <!-- 宿舍楼 -->
+  <g>
+    <rect x="380" y="620" width="160" height="220" fill="url(#bld2)"/>
+    <g fill="#FFD66B" opacity="0.8">
+      <rect x="395" y="640" width="16" height="18"/>
+      <rect x="425" y="640" width="16" height="18" opacity="0.4"/>
+      <rect x="455" y="640" width="16" height="18"/>
+      <rect x="485" y="640" width="16" height="18"/>
+      <rect x="515" y="640" width="16" height="18" opacity="0.5"/>
+      <rect x="395" y="675" width="16" height="18"/>
+      <rect x="425" y="675" width="16" height="18"/>
+      <rect x="455" y="675" width="16" height="18" opacity="0.4"/>
+      <rect x="485" y="675" width="16" height="18"/>
+      <rect x="515" y="675" width="16" height="18"/>
+      <rect x="395" y="710" width="16" height="18" opacity="0.5"/>
+      <rect x="425" y="710" width="16" height="18"/>
+      <rect x="455" y="710" width="16" height="18"/>
+      <rect x="485" y="710" width="16" height="18" opacity="0.4"/>
+      <rect x="515" y="710" width="16" height="18"/>
+      <rect x="395" y="745" width="16" height="18"/>
+      <rect x="425" y="745" width="16" height="18" opacity="0.5"/>
+      <rect x="455" y="745" width="16" height="18"/>
+      <rect x="485" y="745" width="16" height="18"/>
+      <rect x="515" y="745" width="16" height="18"/>
+    </g>
+  </g>
+
+  <!-- 图书馆 (圆顶) -->
+  <g>
+    <rect x="600" y="600" width="180" height="240" fill="url(#bld)"/>
+    <ellipse cx="690" cy="600" rx="90" ry="40" fill="#0A1F3D"/>
+    <rect x="685" y="540" width="10" height="60" fill="#5BA8FF"/>
+    <circle cx="690" cy="540" r="6" fill="#FFD66B"/>
+    <g fill="#7CC4FF" opacity="0.8">
+      <rect x="615" y="640" width="22" height="34"/>
+      <rect x="650" y="640" width="22" height="34" opacity="0.5"/>
+      <rect x="685" y="640" width="22" height="34"/>
+      <rect x="720" y="640" width="22" height="34"/>
+      <rect x="755" y="640" width="22" height="34" opacity="0.4"/>
+      <rect x="615" y="690" width="22" height="34" opacity="0.5"/>
+      <rect x="650" y="690" width="22" height="34"/>
+      <rect x="685" y="690" width="22" height="34"/>
+      <rect x="720" y="690" width="22" height="34" opacity="0.4"/>
+      <rect x="755" y="690" width="22" height="34"/>
+      <rect x="615" y="740" width="22" height="34"/>
+      <rect x="650" y="740" width="22" height="34"/>
+      <rect x="685" y="740" width="22" height="34" opacity="0.5"/>
+      <rect x="720" y="740" width="22" height="34"/>
+      <rect x="755" y="740" width="22" height="34"/>
+      <rect x="660" y="790" width="60" height="50" fill="#FFA94D" opacity="0.9"/>
+    </g>
+  </g>
+
+  <!-- 高层 -->
+  <g>
+    <rect x="840" y="500" width="120" height="340" fill="url(#bld2)"/>
+    <g fill="#FFD66B" opacity="0.85">
+      <rect x="855" y="520" width="14" height="16"/>
+      <rect x="880" y="520" width="14" height="16" opacity="0.4"/>
+      <rect x="905" y="520" width="14" height="16"/>
+      <rect x="930" y="520" width="14" height="16"/>
+      <rect x="855" y="550" width="14" height="16"/>
+      <rect x="880" y="550" width="14" height="16"/>
+      <rect x="905" y="550" width="14" height="16" opacity="0.5"/>
+      <rect x="930" y="550" width="14" height="16"/>
+      <rect x="855" y="580" width="14" height="16" opacity="0.5"/>
+      <rect x="880" y="580" width="14" height="16"/>
+      <rect x="905" y="580" width="14" height="16"/>
+      <rect x="930" y="580" width="14" height="16" opacity="0.4"/>
+      <rect x="855" y="610" width="14" height="16"/>
+      <rect x="880" y="610" width="14" height="16" opacity="0.4"/>
+      <rect x="905" y="610" width="14" height="16"/>
+      <rect x="930" y="610" width="14" height="16"/>
+      <rect x="855" y="640" width="14" height="16"/>
+      <rect x="880" y="640" width="14" height="16"/>
+      <rect x="905" y="640" width="14" height="16" opacity="0.5"/>
+      <rect x="930" y="640" width="14" height="16"/>
+      <rect x="855" y="670" width="14" height="16"/>
+      <rect x="880" y="670" width="14" height="16" opacity="0.5"/>
+      <rect x="905" y="670" width="14" height="16"/>
+      <rect x="930" y="670" width="14" height="16"/>
+      <rect x="855" y="700" width="14" height="16" opacity="0.4"/>
+      <rect x="880" y="700" width="14" height="16"/>
+      <rect x="905" y="700" width="14" height="16"/>
+      <rect x="930" y="700" width="14" height="16" opacity="0.5"/>
+      <rect x="855" y="730" width="14" height="16"/>
+      <rect x="880" y="730" width="14" height="16"/>
+      <rect x="905" y="730" width="14" height="16"/>
+      <rect x="930" y="730" width="14" height="16"/>
+      <rect x="855" y="760" width="14" height="16"/>
+      <rect x="880" y="760" width="14" height="16" opacity="0.4"/>
+      <rect x="905" y="760" width="14" height="16"/>
+      <rect x="930" y="760" width="14" height="16"/>
+    </g>
+    <rect x="894" y="470" width="12" height="30" fill="#0A1F3D"/>
+    <circle cx="900" cy="465" r="5" fill="#FF5C5C">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- 实验楼 -->
+  <g>
+    <rect x="1000" y="580" width="200" height="260" fill="url(#bld)"/>
+    <rect x="1000" y="570" width="200" height="14" fill="#13386B"/>
+    <g fill="#7CC4FF" opacity="0.85">
+      <rect x="1015" y="600" width="26" height="22"/>
+      <rect x="1055" y="600" width="26" height="22" opacity="0.5"/>
+      <rect x="1095" y="600" width="26" height="22"/>
+      <rect x="1135" y="600" width="26" height="22"/>
+      <rect x="1175" y="600" width="14" height="22" opacity="0.4"/>
+      <rect x="1015" y="640" width="26" height="22"/>
+      <rect x="1055" y="640" width="26" height="22"/>
+      <rect x="1095" y="640" width="26" height="22" opacity="0.4"/>
+      <rect x="1135" y="640" width="26" height="22"/>
+      <rect x="1175" y="640" width="14" height="22"/>
+      <rect x="1015" y="680" width="26" height="22" opacity="0.5"/>
+      <rect x="1055" y="680" width="26" height="22"/>
+      <rect x="1095" y="680" width="26" height="22"/>
+      <rect x="1135" y="680" width="26" height="22" opacity="0.4"/>
+      <rect x="1175" y="680" width="14" height="22"/>
+      <rect x="1015" y="720" width="26" height="22"/>
+      <rect x="1055" y="720" width="26" height="22" opacity="0.5"/>
+      <rect x="1095" y="720" width="26" height="22"/>
+      <rect x="1135" y="720" width="26" height="22"/>
+      <rect x="1175" y="720" width="14" height="22"/>
+      <rect x="1015" y="760" width="26" height="22"/>
+      <rect x="1055" y="760" width="26" height="22"/>
+      <rect x="1095" y="760" width="26" height="22" opacity="0.4"/>
+      <rect x="1135" y="760" width="26" height="22"/>
+      <rect x="1175" y="760" width="14" height="22"/>
+      <rect x="1085" y="800" width="60" height="40" fill="#FFA94D"/>
+    </g>
+  </g>
+
+  <!-- 远侧楼 -->
+  <g opacity="0.85">
+    <rect x="1240" y="660" width="120" height="180" fill="url(#bld2)"/>
+    <rect x="1380" y="700" width="100" height="140" fill="url(#bld)"/>
+    <g fill="#FFD66B" opacity="0.7">
+      <rect x="1255" y="680" width="14" height="14"/>
+      <rect x="1280" y="680" width="14" height="14" opacity="0.4"/>
+      <rect x="1305" y="680" width="14" height="14"/>
+      <rect x="1330" y="680" width="14" height="14"/>
+      <rect x="1255" y="710" width="14" height="14"/>
+      <rect x="1280" y="710" width="14" height="14"/>
+      <rect x="1305" y="710" width="14" height="14" opacity="0.5"/>
+      <rect x="1330" y="710" width="14" height="14"/>
+      <rect x="1255" y="740" width="14" height="14"/>
+      <rect x="1280" y="740" width="14" height="14"/>
+      <rect x="1305" y="740" width="14" height="14"/>
+      <rect x="1330" y="740" width="14" height="14"/>
+      <rect x="1255" y="770" width="14" height="14" opacity="0.5"/>
+      <rect x="1280" y="770" width="14" height="14"/>
+      <rect x="1305" y="770" width="14" height="14"/>
+      <rect x="1330" y="770" width="14" height="14" opacity="0.4"/>
+      <rect x="1395" y="720" width="14" height="14"/>
+      <rect x="1420" y="720" width="14" height="14"/>
+      <rect x="1445" y="720" width="14" height="14"/>
+      <rect x="1395" y="750" width="14" height="14" opacity="0.5"/>
+      <rect x="1420" y="750" width="14" height="14"/>
+      <rect x="1445" y="750" width="14" height="14"/>
+      <rect x="1395" y="780" width="14" height="14"/>
+      <rect x="1420" y="780" width="14" height="14"/>
+      <rect x="1445" y="780" width="14" height="14" opacity="0.5"/>
+    </g>
+  </g>
+
+  <!-- 地面 -->
+  <rect x="0" y="840" width="1600" height="160" fill="#06152D"/>
+  <!-- 道路 -->
+  <path d="M 0 880 L 1600 880" stroke="#0F2D5A" stroke-width="2"/>
+  <path d="M 0 920 L 1600 920" stroke="#FFD66B" stroke-width="1.5" stroke-dasharray="20,18" opacity="0.5"/>
+
+  <!-- AI 大脑/齿轮 装饰 -->
+  <g transform="translate(180,260)" opacity="0.7">
+    <circle r="60" fill="none" stroke="#7CC4FF" stroke-width="1.2"/>
+    <circle r="42" fill="none" stroke="#7CC4FF" stroke-width="0.8" stroke-dasharray="3,4"/>
+    <circle r="6" fill="#7CC4FF"/>
+    <g stroke="#7CC4FF" stroke-width="1" fill="#1E5AA8">
+      <circle cx="-30" cy="-20" r="3"/>
+      <circle cx="32" cy="-15" r="3"/>
+      <circle cx="-15" cy="30" r="3"/>
+      <circle cx="25" cy="28" r="3"/>
+      <circle cx="-45" cy="10" r="3"/>
+      <circle cx="40" cy="5" r="3"/>
+    </g>
+    <g stroke="#7CC4FF" stroke-width="0.6" fill="none">
+      <line x1="0" y1="0" x2="-30" y2="-20"/>
+      <line x1="0" y1="0" x2="32" y2="-15"/>
+      <line x1="0" y1="0" x2="-15" y2="30"/>
+      <line x1="0" y1="0" x2="25" y2="28"/>
+      <line x1="0" y1="0" x2="-45" y2="10"/>
+      <line x1="0" y1="0" x2="40" y2="5"/>
+    </g>
+  </g>
+
+  <!-- 工具图标 (扳手) 装饰 -->
+  <g transform="translate(1380,420) rotate(20)" opacity="0.55">
+    <path d="M -40 0 L 30 0 L 36 -8 L 50 -8 L 56 0 L 50 8 L 36 8 L 30 0" fill="none" stroke="#7CC4FF" stroke-width="2"/>
+    <circle cx="-50" cy="0" r="14" fill="none" stroke="#7CC4FF" stroke-width="2"/>
+    <circle cx="-50" cy="0" r="6" fill="none" stroke="#7CC4FF" stroke-width="1.5"/>
+  </g>
+
+  <!-- 漂浮粒子 -->
+  <g fill="#7CC4FF">
+    <circle cx="500" cy="250" r="2" opacity="0.7"/>
+    <circle cx="720" cy="380" r="1.6" opacity="0.5"/>
+    <circle cx="1100" cy="350" r="2" opacity="0.6"/>
+    <circle cx="1450" cy="280" r="1.4" opacity="0.5"/>
+    <circle cx="320" cy="450" r="1.6" opacity="0.5"/>
+    <circle cx="60" cy="500" r="2" opacity="0.6"/>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+/* ============ 全局样式：商业蓝灰风，禁用紫/橙 ============ */
+:root {
+  --color-primary: #1E5AA8;
+  --color-primary-light: #4A7DC2;
+  --color-primary-dark: #15407A;
+  --color-success: #0F8B6C;
+  --color-warning: #DC9B3F;
+  --color-danger:  #C44545;
+  --color-info:    #6B7B8C;
+  --bg-page: #F4F7FA;
+  --bg-card: #FFFFFF;
+  --text-primary: #1F2D3D;
+  --text-regular: #4A5568;
+  --text-secondary: #8492A6;
+  --border-light: #E5E9F2;
+}
+
+/* 覆盖 Element Plus 主色 */
+.el-button--primary {
+  --el-button-bg-color: var(--color-primary);
+  --el-button-border-color: var(--color-primary);
+  --el-button-hover-bg-color: var(--color-primary-light);
+  --el-button-hover-border-color: var(--color-primary-light);
+  --el-button-active-bg-color: var(--color-primary-dark);
+  --el-button-active-border-color: var(--color-primary-dark);
+}
+.el-menu--vertical .is-active { color: var(--color-primary) !important; }
+.el-tag--primary { --el-tag-bg-color: #EAF1FB; --el-tag-text-color: var(--color-primary); --el-tag-border-color: #C8DAF2; }
+
+html, body, #app { height: 100%; margin: 0; padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-page);
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* 列表表头不固定宽度: 由组件自身控制 (此处仅给最小宽度) */
+.el-table th { background: #F8FAFC !important; color: var(--text-regular) !important; font-weight: 600; }
+
+/* 搜索条件区域 */
+.search-bar { background:#fff; padding:16px 20px; border-radius:8px; margin-bottom:14px;
+  box-shadow:0 1px 4px rgba(31,45,61,.04);
+}
+.search-bar .el-form-item { margin-bottom: 0; }
+.search-bar .el-select, .search-bar .el-input { width: 200px; }
+.search-bar .search-input { width: 240px; }
+
+.page-card { background:#fff; padding:20px; border-radius:8px;
+  box-shadow:0 1px 4px rgba(31,45,61,.04);
+}
+
+.pagination-wrap { display:flex; justify-content:flex-end; padding:16px 0 4px; }
+
+/* 分页颜色微调 */
+.el-pagination.is-background .el-pager li.is-active { background-color: var(--color-primary); }
+
+/* 全局滚动条 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #c4ccda; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #9aa5b8; }
+
+/* 卡片标题 */
+.card-title { font-size:16px; font-weight:600; color:var(--text-primary); margin-bottom:14px;
+  border-left:3px solid var(--color-primary); padding-left:10px;
+}

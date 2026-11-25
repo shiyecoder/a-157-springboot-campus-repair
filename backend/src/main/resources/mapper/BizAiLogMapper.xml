@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.repair.mapper.BizAiLogMapper">
+
+    <insert id="insert" parameterType="com.campus.repair.entity.BizAiLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO biz_ai_log(api_type,user_id,request_msg,response_msg,success,cost_ms)
+        VALUES(#{apiType},#{userId},#{requestMsg},#{responseMsg},#{success},#{costMs})
+    </insert>
+
+    <select id="page" resultType="com.campus.repair.entity.BizAiLog">
+        SELECT l.id, l.api_type AS apiType, l.user_id AS userId, l.request_msg AS requestMsg,
+               l.response_msg AS responseMsg, l.success, l.cost_ms AS costMs, l.create_time AS createTime,
+               u.real_name AS userName
+        FROM biz_ai_log l
+        LEFT JOIN sys_user u ON u.id = l.user_id
+        <where>
+            <if test="apiType != null and apiType != ''"> AND l.api_type = #{apiType} </if>
+        </where>
+        ORDER BY l.id DESC
+    </select>
+
+    <select id="count" resultType="long">SELECT COUNT(*) FROM biz_ai_log</select>
+    <select id="countSuccess" resultType="long">SELECT COUNT(*) FROM biz_ai_log WHERE success=1</select>
+</mapper>

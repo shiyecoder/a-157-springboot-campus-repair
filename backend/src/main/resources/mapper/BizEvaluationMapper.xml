@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.repair.mapper.BizEvaluationMapper">
+
+    <resultMap id="EMap" type="com.campus.repair.entity.BizEvaluation">
+        <id column="id" property="id"/>
+        <result column="order_id" property="orderId"/>
+        <result column="user_id" property="userId"/>
+        <result column="worker_id" property="workerId"/>
+        <result column="score" property="score"/>
+        <result column="tags" property="tags"/>
+        <result column="content" property="content"/>
+        <result column="visible" property="visible"/>
+        <result column="create_time" property="createTime"/>
+        <result column="user_name" property="userName"/>
+        <result column="worker_name" property="workerName"/>
+        <result column="order_title" property="orderTitle"/>
+        <result column="order_no" property="orderNo"/>
+    </resultMap>
+
+    <select id="page" resultMap="EMap">
+        SELECT e.*, u.real_name AS user_name, wu.real_name AS worker_name,
+               o.title AS order_title, o.order_no AS order_no
+        FROM biz_evaluation e
+        LEFT JOIN sys_user u ON u.id = e.user_id
+        LEFT JOIN biz_worker w ON w.id = e.worker_id
+        LEFT JOIN sys_user wu ON wu.id = w.user_id
+        LEFT JOIN biz_repair_order o ON o.id = e.order_id
+        <where>
+            <if test="workerId != null"> AND e.worker_id = #{workerId} </if>
+            <if test="score != null"> AND e.score = #{score} </if>
+        </where>
+        ORDER BY e.id DESC
+    </select>
+
+    <select id="findByOrder" resultMap="EMap">
+        SELECT * FROM biz_evaluation WHERE order_id=#{orderId}
+    </select>
+
+    <insert id="insert" parameterType="com.campus.repair.entity.BizEvaluation" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO biz_evaluation(order_id,user_id,worker_id,score,tags,content,visible)
+        VALUES(#{orderId},#{userId},#{workerId},#{score},#{tags},#{content},#{visible})
+    </insert>
+
+    <update id="updateVisible">UPDATE biz_evaluation SET visible=#{visible} WHERE id=#{id}</update>
+    <delete id="delete">DELETE FROM biz_evaluation WHERE id=#{id}</delete>
+
+    <select id="avgScoreByWorker" resultType="java.lang.Double">
+        SELECT AVG(score) FROM biz_evaluation WHERE worker_id=#{workerId}
+    </select>
+</mapper>

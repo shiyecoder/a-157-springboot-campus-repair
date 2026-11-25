@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.repair.mapper.SysLogMapper">
+
+    <insert id="insertLogin" parameterType="com.campus.repair.entity.SysLoginLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_login_log(username,ip,ua,status,msg) VALUES(#{username},#{ip},#{ua},#{status},#{msg})
+    </insert>
+
+    <select id="pageLogin" resultType="com.campus.repair.entity.SysLoginLog">
+        SELECT id,username,ip,ua,status,msg,login_time AS loginTime FROM sys_login_log
+        <where>
+            <if test="username != null and username != ''"> AND username LIKE CONCAT('%',#{username},'%') </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <insert id="insertOper" parameterType="com.campus.repair.entity.SysOperLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_oper_log(username,module,action,url,method,params,cost_ms)
+        VALUES(#{username},#{module},#{action},#{url},#{method},#{params},#{costMs})
+    </insert>
+
+    <select id="pageOper" resultType="com.campus.repair.entity.SysOperLog">
+        SELECT id,username,module,action,url,method,params,cost_ms AS costMs,oper_time AS operTime FROM sys_oper_log
+        <where>
+            <if test="username != null and username != ''"> AND username LIKE CONCAT('%',#{username},'%') </if>
+            <if test="module != null and module != ''"> AND module LIKE CONCAT('%',#{module},'%') </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+</mapper>
