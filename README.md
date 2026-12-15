@@ -89,10 +89,21 @@ AI 识别使用次数 & 准确率（双轴）。
 
 ## 界面截图
 
-[![演示视频 00:02](https://raw.githubusercontent.com/shiyecoder/project-showcase/5ad9983a76d435fe94f93edc072fbd6611e673f4/assets/project-details/a-157/01.jpg)](https://raw.githubusercontent.com/shiyecoder/project-showcase/5ad9983a76d435fe94f93edc072fbd6611e673f4/assets/project-details/a-157/01.jpg)
-[![演示视频 00:12](https://raw.githubusercontent.com/shiyecoder/project-showcase/5ad9983a76d435fe94f93edc072fbd6611e673f4/assets/project-details/a-157/02.jpg)](https://raw.githubusercontent.com/shiyecoder/project-showcase/5ad9983a76d435fe94f93edc072fbd6611e673f4/assets/project-details/a-157/02.jpg)
+[![演示视频 00:02](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/01.jpg)](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/01.jpg)
+[![演示视频 00:12](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/02.jpg)](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/02.jpg)
 
-图片来自演示视频截帧。
+[![项目界面 3](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/03.jpg)](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/03.jpg)
+[![校园报修工作台](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/04.jpg)](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/04.jpg)
+
+[![楼宇管理](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/05.jpg)](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/05.jpg)
+[![故障分类](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/06.jpg)](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/06.jpg)
+
+[![楼宇管理新增表单](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/07.jpg)](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/07.jpg)
+[![校园统一登录](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/08.jpg)](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/08.jpg)
+
+[![师生账号注册](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/09.jpg)](https://raw.githubusercontent.com/shiyecoder/project-showcase/76556a03ab461a61ffa8a176f7b9234a8b2a00a7/assets/project-details/a-157/09.jpg)
+
+图片来自项目原始截图、演示视频截帧、本地运行截图（演示数据）。
 
 ### 演示视频
 
